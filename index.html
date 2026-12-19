@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vignesh — Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Amuthavel Vignesh V, a dual-degree student in Production Engineering and Data Science. Features an animated hyperboloidal gear intro, positions, projects including SentinelSat (presented at ResCon'26 IIT Bombay) and entrance exam results. Dark and light themes.">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f5f8;--surf:#fff;--ink:#0d1b2a;--mut:#53657a;--acc:#0a7d6e;--acc2:#b45309;--line:#d3dae1;
@@ -18,7 +19,6 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0}
 a{color:inherit;text-decoration:none}
 #net{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 #bg{position:fixed;right:-120px;bottom:-120px;width:420px;opacity:.12;z-index:-1;pointer-events:none}
-/* full-screen gear intro */
 #field{position:fixed;inset:0;z-index:10;pointer-events:none;background:radial-gradient(circle at 50% 50%,#0b1623,#03060a);overflow:hidden}
 #gears{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
 .spin{animation:rot var(--d) linear infinite}
@@ -75,7 +75,33 @@ footer .btns{justify-content:center}
 .ex em{font-style:normal;color:var(--acc2);margin-left:6px}
 .js .r{opacity:0;transform:translateY(24px);transition:.7s}
 .js .r.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.spin,.scroll,.cur{animation:none}}
+
+/* ---- projects redesign ---- */
+.proj{display:grid;gap:18px}
+.pc{position:relative;overflow:hidden;padding:0;display:flex;flex-direction:column}
+.pc .bd{padding:22px 24px 24px}
+.pc .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pc .idx{font-size:12px;color:var(--mut)}
+.pc h3{font-size:clamp(1.25rem,2.6vw,1.7rem);margin:8px 0}
+.pc .go{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;color:var(--acc)}
+.pc .go::after{content:"→";transition:.2s}
+.pc:hover .go::after{transform:translateX(5px)}
+.feat{border-color:color-mix(in srgb,var(--acc2) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc2) 10%,var(--surf)),color-mix(in srgb,var(--surf) 80%,transparent) 55%)}
+.feat::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,color-mix(in srgb,var(--acc2) 16%,transparent) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{60%,100%{transform:translateX(120%)}}
+.event{display:flex;align-items:center;gap:12px;padding:12px 24px;background:color-mix(in srgb,var(--acc2) 16%,transparent);border-bottom:1px solid color-mix(in srgb,var(--acc2) 45%,var(--line));font-size:13px;flex-wrap:wrap}
+.event .dot{width:9px;height:9px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 0 var(--acc2);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.event b{color:var(--acc2);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.event strong{font-family:'Space Grotesk',system-ui,sans-serif;font-size:1.02rem}
+.event .pill{margin-left:auto;padding:2px 10px;border:1px solid var(--acc2);border-radius:20px;color:var(--acc2);font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
+.stats div{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.stats strong{display:block;font-family:'Space Grotesk',system-ui,sans-serif;font-size:1.5rem;color:var(--acc)}
+.stats span{font-size:11px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+button.btn{font:inherit;cursor:pointer;color:inherit}.btn[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.spin,.scroll,.cur,.feat::after,.event .dot{animation:none}}
 </style>
 </head>
 <body>
@@ -83,7 +109,7 @@ footer .btns{justify-content:center}
 <canvas id="net"></canvas>
 <svg id="bg" viewBox="-100 -100 200 200"></svg>
 
-<nav><b>&lt;Vignesh /&gt;</b><div><a href="#about">about</a><a href="#positions">positions</a><a href="#projects">projects</a><a href="#exams">exams</a><a href="#contact">contact</a></div></nav>
+<nav><b>&lt;Vignesh /&gt;</b><div><a href="#about">about</a><a href="#positions">positions</a><a href="#projects">projects</a><a href="#exams">exams</a><a href="#resume">resume</a><a href="#contact">contact</a></div></nav>
 
 <header class="hero">
   <div>
@@ -121,14 +147,31 @@ footer .btns{justify-content:center}
 
 <section class="s" id="projects">
   <div class="h r"><span>03 /</span><h2>Selected Projects</h2></div>
-  <div class="grid">
-    <a class="card r" href="https://github.com/vgamush-user/Sentinel_Satellite_AI_Detection_System" target="_blank" rel="noopener">
-      <small>SATELLITE · CYBERSECURITY · AI</small><h3>SentinelSat AI Detection</h3>
-      <p>Onboard anomaly and cyberattack detection for CubeSat telemetry, with a confidence-gated autonomy system and human review for uncertain cases. 86% model compression with no accuracy loss. *Presented in ResCon'26 IITB</p>
-      <div class="chips"><em>CrewAI</em><em>XGBoost</em><em>PyTorch</em><em>SHAP</em><em>ChromaDB</em><em>Gradio</em><em>Kafka</em></div></a>
-    <div class="card r"><small>WEB · FLASK</small><h3>PlacementHub</h3>
-      <p>Multi-role campus placement portal (Admin, Company, Student) with 28 Flask routes and session-based auth.</p>
-      <div class="chips"><em>Flask</em><em>SQLite</em><em>Bootstrap 5</em></div></div>
+  <div class="proj">
+    <a class="card pc feat r" href="https://github.com/vgamush-user/Sentinel_Satellite_AI_Detection_System" target="_blank" rel="noopener">
+      <div class="event"><span class="dot"></span><b>Presented at</b><strong>ResCon’26 · IIT Bombay</strong><span class="pill">★ Featured</span></div>
+      <div class="bd">
+        <div class="top"><small>SATELLITE · CYBERSECURITY · AI</small><span class="idx">project_01</span></div>
+        <h3>SentinelSat AI Detection</h3>
+        <p>Onboard anomaly and cyberattack detection for CubeSat telemetry, with a confidence-gated autonomy system and human review for uncertain cases.</p>
+        <div class="stats">
+          <div><strong>86%</strong><span>model compression</span></div>
+          <div><strong>0</strong><span>accuracy loss</span></div>
+          <div><strong>ResCon’26</strong><span>presented at IITB</span></div>
+        </div>
+        <div class="chips"><em>CrewAI</em><em>XGBoost</em><em>PyTorch</em><em>SHAP</em><em>ChromaDB</em><em>Gradio</em><em>Kafka</em></div>
+        <span class="go">View on GitHub</span>
+      </div></a>
+    <div class="two">
+      <a class="card pc r" href="https://github.com/vgamush-user/Placement-Application-Portal" target="_blank" rel="noopener"><div class="bd">
+        <div class="top"><small>WEB · FLASK</small><span class="idx">project_02</span></div>
+        <h3>PlacementHub</h3>
+        <p>Multi-role campus placement portal (Admin, Company, Student) with 28 Flask routes and session-based auth.</p>
+        <div class="chips"><em>Flask</em><em>SQLite</em><em>Bootstrap 5</em></div>
+        <span class="go">View on GitHub</span>
+      </div></a>
+    </div>
+  </div>
 </section>
 
 <section class="s" id="exams">
@@ -139,8 +182,27 @@ footer .btns{justify-content:center}
   <p class="r" style="color:var(--mut);font-size:13px;margin:16px 0 0">Also qualified: JEE Advanced, IAT</p>
 </section>
 
+<section class="s" id="resume">
+  <div class="h r"><span>05 /</span><h2>Resume</h2></div>
+  <div class="card pc r"><div class="bd">
+    <div class="top"><small>RESUME · ATS-FRIENDLY · 1 PAGE</small><span class="idx">resume.pdf</span></div>
+    <h3>Amuthavel Vignesh V</h3>
+    <p>Dual-degree undergraduate pursuing a B.Tech in Production Engineering at NIT Calicut and a BS in Data Science &amp; Applications at IIT Madras, working at the edge of hardware and software. Built SentinelSat, an onboard AI system that detects anomalies and cyberattacks in CubeSat telemetry, and presented it at ResCon’26, IIT Bombay. Hands-on with backend development (FastAPI, MongoDB, Redis), open-source contribution and campus leadership in startup and marketing teams.</p>
+    <div class="stats">
+      <div><strong>5</strong><span>positions held</span></div>
+      <div><strong>2</strong><span>featured projects</span></div>
+      <div><strong>ResCon’26</strong><span>IIT Bombay</span></div>
+    </div>
+    <div class="chips"><em>Summary</em><em>Education</em><em>Experience</em><em>Projects</em><em>Skills</em><em>Achievements</em></div>
+    <div class="btns">
+      <button class="btn" id="dl" type="button" hidden><svg viewBox="0 0 24 24"><path d="M11 3h2v9.200l3.300-3.300 1.400 1.400L12 16l-5.700-5.700 1.400-1.400L11 12.200zM5 18h14v2H5z"/></svg>Download PDF</button>
+      <a class="btn" href="https://claude.ai/artifact/3sqCyi3GhSykwysvHg6sFz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.500V8h4.500zM8.500 12h7v1.500h-7zm0 3h7v1.500h-7z"/></svg>View online</a>
+    </div>
+  </div></div>
+</section>
+
 <footer id="contact">
-  <div class="h" style="justify-content:center"><span>05 /</span><h2>Let’s connect</h2></div>
+  <div class="h" style="justify-content:center"><span>06 /</span><h2>Let’s connect</h2></div>
   <div class="btns" id="footBtns"></div>
   <p>© 2026 Amuthavel Vignesh V · built with gears &amp; code</p>
 </footer>
@@ -157,7 +219,6 @@ var LINKS=[
 ];
 function btns(id){var h='';LINKS.forEach(function(l){h+='<a class="btn" href="'+l.u+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="'+l.p+'"/></svg>'+l.n+'</a>'});document.getElementById(id).innerHTML=h}
 btns('heroBtns');btns('footBtns');
-
 
 // ---- realistic gear generator (true involute teeth, metal shading) ----
 var NS='http://www.w3.org/2000/svg',GID=0,PA=20*Math.PI/180,
@@ -181,7 +242,7 @@ function gear(n,m,x,y,metal,rev,offRad,shadow){
   holes+=circ(hx,hy,q(hole));
   rims+='<circle cx="'+hx+'" cy="'+hy+'" r="'+q(hole)+'" fill="none" stroke="'+P[3]+'" stroke-width="2.4"/><circle cx="'+hx+'" cy="'+hy+'" r="'+q(hole-2)+'" fill="none" stroke="'+P[0]+'" stroke-opacity=".45"/>'}
  var s=document.createElementNS(NS,'g');s.setAttribute('transform','translate('+q(x)+' '+q(y)+')');
- 
+
  function st(o,c){return '<stop offset="'+o+'" stop-color="'+c+'"/>'}
  s.innerHTML='<defs><radialGradient id="'+id+'a">'+st(0,P[2])+st(q(fr*.78*100)/100,P[0])+st(q(fr*100)/100,P[1])+st(1,P[2])+'</radialGradient>'+
  '<radialGradient id="'+id+'b">'+st(0,P[1])+st(.8,P[2])+st(1,P[3])+'</radialGradient>'+
@@ -194,20 +255,16 @@ function gear(n,m,x,y,metal,rev,offRad,shadow){
  '<circle r="'+q(hr*.42)+'" fill="#12171c"/><rect x="'+q(-hr*.1)+'" y="'+q(-hr*.64)+'" width="'+q(hr*.2)+'" height="'+q(hr*.3)+'" fill="#12171c"/>'+
  '<circle cy="'+q(hr*.74)+'" r="'+q(hr*.13)+'" fill="'+P[3]+'"/></g></g>';
  if(shadow)s.insertAdjacentHTML('afterbegin','<circle cx="'+q(ro*.06)+'" cy="'+q(ro*.1)+'" r="'+q(ro*1.04)+'" fill="url(#soft)"/>');
- // static light/shade arcs on the rim so lighting stays fixed while the gear turns
  var rm=(rw+rr)/2,wd=q((rr-rw)*.5),pt=function(g){var t=g*Math.PI/180;return q(rm*Math.cos(t))+' '+q(rm*Math.sin(t))};
  s.insertAdjacentHTML('beforeend','<path d="M'+pt(195)+'A'+q(rm)+' '+q(rm)+' 0 0 1 '+pt(265)+'" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="'+wd+'" stroke-linecap="round"/>'+
  '<path d="M'+pt(15)+'A'+q(rm)+' '+q(rm)+' 0 0 1 '+pt(85)+'" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="'+wd+'" stroke-linecap="round"/>');
  return s}
-// phase so child's gap faces parent's tooth (and vice-versa) -> teeth truly mesh
 function meshOff(po,pn,ang,cn){var pp=2*Math.PI/pn,pc=2*Math.PI/cn,ph=(((ang-po)/pp)%1+1)%1,pc2=((.5-ph)%1+1)%1;return ang+Math.PI-pc2*pc}
-
 
 // ---- full-screen meshed gear field ----
 var svg=document.getElementById('gears'),M=14;
 
-// Hyperboloidal (skew-axis) gears: two hourglass-shaped hyperboloids of revolution touch along ONE straight line
-// (the generator line); every tooth is cut along that line, so the pair meshes with line contact on crossed axes.
+// Hyperboloidal (skew-axis) gears
 var HB=35*Math.PI/180,HS=2*HB,HR=1,HA=2,HN=16,HT=2.3,HM=2*HR/HN,HD=[0,Math.sin(HB),Math.cos(HB)],
 spd=1,tt=0,last=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches,H3={},hg1,hg2,hRen,hCam,hSc,hTgt,hUp;
 function hTooth(f){var x=f-Math.round(f);return HM*Math.max(-.55,Math.min(.45,1-5*Math.abs(x)))}
@@ -283,6 +340,13 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 // ---- reveal on scroll ----
 try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.r').forEach(function(el){io.observe(el)})}catch(e){document.querySelectorAll('.r').forEach(function(el){el.classList.add('on')})}
+</script>
+<script>
+(function(){var B="JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9saW5rZWRpbi5jb20vaW4vYW11dGhhdmVsLXZpZ25lc2gtdi0zNDZhMzQzNzEpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMTQyLjQ4OTQgNzY4LjMyOTggMzMxLjI3NTggNzc4Ljg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS92Z2FtdXNoLXVzZXIpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMzM4LjQ1NjYgNzY4LjMyOTggNDM5LjY5MTggNzc4Ljg4OTggXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8veC5jb20vQW11dGhhdmVsVjY4Njg0KQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDQ0Ni44NzI2IDc2OC4zMjk4IDU0NC42OTM0IDc3OC44ODk4IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago3IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2dpdGh1Yi5jb20vdmdhbXVzaC11c2VyL1NlbnRpbmVsX1NhdGVsbGl0ZV9BSV9EZXRlY3Rpb25fU3lzdGVtKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDE5My44ODEgMzQzLjY4OTggNDYwLjk5MiAzNTQuNDg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKOCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9naXRodWIuY29tL3ZnYW11c2gtdXNlci9QbGFjZW1lbnQtQXBwbGljYXRpb24tUG9ydGFsKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDExNy44NTggMjM2Ljg4OTggMzM5LjkzMyAyNDcuNjg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKOSAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgNSAwIFIgNiAwIFIgNyAwIFIgOCAwIFIgXSAvQ29udGVudHMgMTMgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTIgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTIgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iagoxMSAwIG9iago8PAovQXV0aG9yIChBbXV0aGF2ZWwgVmlnbmVzaCBWKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjE5MTQ1NTMxKzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjE5MTQ1NTMxKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChBbXV0aGF2ZWwgVmlnbmVzaCBWIC0gUmVzdW1lKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgOSAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEzIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDMxMDEKPj4Kc3RyZWFtCkdhdWBWPkI/OlQmcTgwMWthL1hBQ2ElIms2PjMhTy9ESCMlbSZVaCFmbVFDa0MnNWM8MikkIVNtLSVEdHI5NTdUN15nKi1DaUBJcWA1IyZCaHR1YDJRc2VqNVdXKVUkSjxNOSFUOjk0bFladWZAZTsoOUBKQCJAPHMxVTdoUHNaQS1ZLFQmJGA1TmJsXywpNVpicSVSYjJXU2dlTjIvIy8kbUs3MzZLVzZnZ1s8XzVuJmtda1ZLJWA6ZmVuaUs7bixFL2dxb3VAWWwjSCteVk88LS48PW5ZSitnRGldKyNSIzU8MzYwQylHYWRiTDBcVWJnSyJhQVBQXUBILjE3YGlmP0tPQnUoXjBYODgjc2k5NUwpaV4uUF9dbm9sL2wrVnU0KV5uSShfayd1LSI4XkI3My8uZ1BtQzgwNjxoI2c7XGAsb0JkLyljVjNHLFwrS0JsRmhfPWJTYjNtOFohQSRfdV41NF5MIUNyMVIoWE9JN2NNaD1AZW0pT3AxPEhLLktJKTdRKVlkKTZfX0BHOSUvYG5sXm1sa0lDKmk8aStTbWlXNzhAYCM7Tj9iV19BIVpMcypZJzpXa2YzImAlYyQhb0dGYlhdSS5KZ2JScSE6MS1GdSZVM1ZYLzpHRnBYLkJNbVhcbTBVJlFHKyZhLT5tQ0VOU0pFYXAiRlFEUSVSaCQiQ20yLHM/b2EiTGFDR2wwKWRtV1owPWVpTzBTKVk+SyM1aSRPaGIsKiNudFQ/WzNVUCVvLU1VXydgKDYuLy4kIVY3bHNJS2NHOSQ9VChqOlNXPjBNMzlpRzw/TG0iUyRGNTI1ZEpyRTgxREZBWUo7OWNRaUdkLS1MZiEmXmdFNU9INmFAaWVga3M6KWcsKWdSM0dgajo1T2lNSk8oUCMlVyFuWT4zJVdXcTwqWzwsIjJvYy5ja0MvRj0tUikkV1xQdHVxaDI1aHJjXkI4L00+KC9YaVo8KlUsOUhHPWdNKEQqUlc0MiluR3BGclIvRyVlOUkuQVZOaSdgUyZiMWJHRkVpXlpqVCUvXEs+LTVmVmtHJj5iOEg9S0dscFBlNEdiPCVKPjQnQTFlK003cTw0P2pJKEdcXEUlLXMwMydHW1lLSFFNTz9ZXmNeU2RfREMxL3QsKE91cytSS3NIR0JUPmJMZitsV3B0Lig8VlcxPD50c0gnLCoxa2I7LHVlWzI8ZDBiYkVhQjxmcnBOWnQwLTkhLzozR0M0XDAhSE9FRSdLRycqLClPbjBYJChvZzBYMWQtPkMnV2IzMCdhRVQvSCxgY2xKQWZvY0g4MzxJbmNsXW9oIT1eN0c1VFpnUGg+KS0wcDI6YXBzYUxjcEA5KDoqWD9haVllYVFIWzdaYUFsYV5SNydHUFpZTW5zKWNlYjE3JTUxbUQ6NUkrSGRrWkNoXmFBWGgyLSxiYTdfZUprIi0rbk4tPDw+aygydDdfOyVcZGNmJXU1O2AiU0plOjZuam1FajJEPWJiPnBnJF5hKVBwO2xjJlkwbXVfJE9eUDlPMXVJY3QjaV47KENUV19kI0UpSldJcTpgJm1pVXF0cUE3blpHRiglU2dgI0c9QT0hcVFyJHM0LDRqIiwvQGZVXGptJShFIy9QY01qPWREYzErbUo4JzZVO1MlMj0qWj1nbE1VLzVKI2g7K1MzQVE5ajk8JkovO1pAYlMyV2whaSc8OT5CJW1gVidJMSlwYClbS0JbJCtCMFxcYmg4SSY3akcocjgsb0JeKCtkWmhQbTJfcldaIzo4YTpddTpZbT5TIjxVSVksTmpXST4iciVOISVBTzlIJEMiZjY0LERPTEIsVyxzQWtkYFQ3a0NfKTZzSi9eYC5MTkhabzpJKG8zIyQxVGc2SXRjRVFbMTlPXWE1I2ZtMGNNXHFHPm5gdTpvb1A7ZEUqMChjN05nMXRAWT0yci5HO0JnRSg2R0kqbmN1IUg9UkVuSHJgKEYjJkosOEpZUVhSciwlRWZfOldzTmE2MHNdbSRgKydoQkxrXXBjcDhBYyttSExbZixGR1ZsYk1lISxbT1JYTVpzVFAkSVZXR05NYy82N0QwbFZkMyNNWSdwUDA7Vyg6RygnQXFLZXFkVGlPZiJJIyMvTissTzFzNE1XVSVTazBxNlU5MFc5InBRQGU0W15xSFdocyF1TUQ7U2xOVHJqXHU4R0IkPS1qZ1FdS1Y1dFBHclkpc1Ina18/Yy8pN2lSRUBYOm4ma0FhLFk8XVNhQzVGNyE7UEBgPXU7R09FcSgkNWVEMHMhPycoV0lXMys+Nzk3ITlANDwmMm0mX2skY3Bya2tHSldbY01VZUlxQnU6VDsnNHJhYXQhbUhrVStTa0BcNFxGZk1NWD1AUW5pNkVvW2ZuTjxNODwjKzdfLzE3b0VsTEZMVDJdXUZuLG9KT2NUUUQ9TVxzNGEkODFMMltbTm0sOFZbRThQQUlsQ15uOmJZU0xHOzsqLi1qb2wyKCRtPls3Tzc+Tl9RJlBaJ2dVXzI5L2ZpOyhISE05QGw6YGAhc18iNisrJmtAPFRVXy0mIycjRjdlKitDTTo7NyxQRWpQSHMoWkxFNjcsVDVPPm9kaFs+OWFgayJVVS8wXkIuYURgYzssIkQkbDBAJE91RCUkOk9oTV5dYyczQTIvPHQ4YTQ7aTpGR0VfXVdeKWcxcCJgaEp1RUlRTy46Ij0rPFdhYlpKLkJgKVhASCd1K0M4Si4+OGImPk1NI1FwO0RkcV8ha0BmMUkwZmpjXlMwTEkzVGJCVlBrSjArMEtXNlFyVDJOXi1ER04mRTgyOjglMEpKKUBRW2JGLTI7OylcRV1Bajo3UCItYW9nWHVsOlgvT3NoTVdvRks9aEk7Ql1IPUs0UXRgMiVuUV0lTVpOIW5lTCJdOktCS2AnVl1ePDFBbjkzTm07a0BhJW1lWigsTyxdNGRQSjVzUEJRZidQP2AqRUpjJTA1KiNCbShjJWttODpgNSdoZlQ4YDhZKXVncT0lL2JwOSxMJFpLKGBATHIzLTBjRCxOTXUsVkZXbnJqTVAyN1tRNEcyKE1ONE9fXz9SPDBnK1FcL2RIOktQaFlWb3FWZ2xgWD9QLUkyS2M1XWMzNWkqSCw9LXVlTm1aTyNAWi8ySVNVVmtcSyxoYUtwKkFVbyJxOjc+XWwpX3IjXkV1TCNgUEU3P2tAYlNqbTFlay0tJVRATCRVLV9fMD0yX1FIOkouWUxGNG5SJDMwS1RJS1A+M3FRLEFsN3FtS19LWiReZiRYR2pzVUluKVUnc2NLQHBHSiovJSxfXEJXQ25CUFJNZ1tfPzUkQV0xJ3MiZWZWIjg8JTMzMiNHL0kmPyRxZylZcyNAQltrRyZeOUVPQkQiUkhvOjlAUVo8cE43UzhuZVo+JDxuc1A/UiEsUmxLSTJLTzIwKEM0a2VZIm9vLUdwK1pqP0hPcDtBR2k+cVU2QGJFc2xKQk0oP0s9SGEuRTAscFRKSilaSyQpRUlVWj4lQGBTSGEpJFRaJzxoWkQ4SWtHcFdGcDs/OypLNkIzcUEkKmM0cjhaRixIaGsiRk0oXStgT2xdcXFBJlgtOlgrWyJtZWdlLVh0Yl1wKElmPzBkVjVeQ11RRS5PRlheLU5HV2EkdF1YMFMxV1xIZlsxNjVIIiQnLD8wTiU8QUo2KXBBOjchXT9ibUdJMiw0SzA3bFNwP2cnRSVGPzc7LjBlITp0cGI/I1tyLWdTcTFvW1dMSVQ9W29FYWtVOkg6OGw8QERZcygoT287Sz8yKywwLT8sNFhtLC1VVFxxSjVJKUdSVSxgJz8hOUcpJyFcTEBPakQ+RmdyS1YlQWQlYSpQcCVbNiVzais+X1JeL2RqPTdaNzMiU2hyZUlSYkk4IXFfNmVeKTw3UTNJcENEYD40aCciVmpSMiZMVT4xN2I0QzlwQHJHQEBMJi9XIzc0XTI3MldCJ2M3MC1mIjE/Ozo1bEVccisjaD1VKCNYO2pXVUFCPlEvLSVsTXFrMCpfVFtVcUw2LiQmOiIkLTkvQ1BIalBFT0UrO11gXyZZOmQ7bFhzTkdNZ1k3by84P0RuN0tkPks2SGpTZiU3cjZcNFhGM2MmKGAmYElHQ2JuPEB0PCsraztqVy9LXFg4YDhhYDpUTn4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MjYgMDAwMDAgbiAKMDAwMDAwMDcwOSAwMDAwMCBuIAowMDAwMDAwODkwIDAwMDAwIG4gCjAwMDAwMDExMTAgMDAwMDAgbiAKMDAwMDAwMTMyMCAwMDAwMCBuIAowMDAwMDAxNTY3IDAwMDAwIG4gCjAwMDAwMDE2MzcgMDAwMDAgbiAKMDAwMDAwMTkzOSAwMDAwMCBuIAowMDAwMDAxOTk5IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGQyMDQ3ZTMyMjlhYzg4ZDkyNDE3MDdjNzcwMDhjODFlPjxkMjA0N2UzMjI5YWM4OGQ5MjQxNzA3Yzc3MDA4YzgxZT5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gMTEgMCBSCi9Sb290IDEwIDAgUgovU2l6ZSAxNAo+PgpzdGFydHhyZWYKNTE5MgolJUVPRgo=",b=document.getElementById('dl');
+if(!b||!window.claude||!claude.use)return;
+claude.use('downloads').then(function(d){if(!d)return;b.hidden=false;
+b.addEventListener('click',function(){try{var s=atob(B),u=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+d.save({filename:'Amuthavel_Vignesh_V_Resume.pdf',data:u}).catch(function(){})}catch(e){}})}).catch(function(){})})();
 </script>
 </body>
 </html>
